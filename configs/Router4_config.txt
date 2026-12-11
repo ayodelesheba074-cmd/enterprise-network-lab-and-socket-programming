@@ -1,0 +1,73 @@
+!
+! Last configuration change at 16:53:32 UTC Wed Dec 2 2026
+!
+version 15.1
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+!
+hostname Router4
+!
+boot-start-marker
+boot-end-marker
+!
+enable secret 5 <REDACTED>
+enable password 7 <REDACTED>
+!
+no aaa new-model
+!
+no ipv6 cef
+ip source-route
+ip cef
+!
+no ip domain lookup
+multilink bundle-name authenticated
+!
+crypto pki token default removal timeout 0
+!
+license udi pid CISCO2911/K9 sn <REDACTED>
+!
+redundancy
+!
+interface GigabitEthernet0/0
+ description Connection to Switch / Group 4 LAN
+ ip address 10.10.4.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ description Connection to HCU Network Switch (WAN)
+ ip address 10.100.4.101 255.255.0.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+router ospf 1
+ network 10.10.4.0 0.0.0.255 area 0
+ network 10.100.0.0 0.0.0.255 area 0
+!
+ip forward-protocol nd
+!
+no ip http server
+no ip http secure-server
+!
+control-plane
+!
+banner motd ^CUnauthorized access is strictly prohibited^C
+!
+line con 0
+ password 7 <REDACTED>
+ login
+line aux 0
+line vty 0 4
+ password 7 <REDACTED>
+ login
+ transport input all
+!
+scheduler allocate 20000 1000
+end
